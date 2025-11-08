@@ -1,0 +1,36 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/registration.css">
+    <title>Registration Page</title>
+</head>
+<body>
+    <main>
+        <div class="gameBody">
+            <div class="leftBox">
+                <h1>Register</h1>
+            
+                <form id="registrationForm" class="registration-form">
+                    <input type="text" id="regForename" placeholder="Forename" required>
+                    <input type="text" id="regSurname" placeholder="Surname" required>
+                    <input type="text" id="regUsername" placeholder="Username" required>
+                    <input type="password" id="regPassword" placeholder="Password" required>
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                    <button type="submit" id="submitButton">Register</button>
+                </form>
+                <p id="registrationMessage" class="error"></p>
+                <p>Already have an account? <a href="login.html">Login here</a></p>
+            </div>
+            <div class="rightBox">
+                <div class="text">
+                    <p>Welcome to Escape from Larne! Register to begin your escape.</p>
+                </div>
+            </div>
+        </div>
+ 
+    </main>
+    <script src="scripts/utils.js"></script>
+    <script src = "scripts/registration.js"></script>
+</body>
+</html>

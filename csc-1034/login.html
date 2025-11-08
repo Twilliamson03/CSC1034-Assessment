@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login to Escape from Larne</title> <!-- Change this to the name of game -->
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <header>
+            <h1 id="title">Escape from Larne</h1> <!-- Change this to the name of game -->
+        </header>
+        <main>
+            <div class="left-column">
+                <div id  ="updates-table" class="form-container">
+                    <h2>Updates</h2>
+                    <table>
+                        <tr>
+                            <td>Update 1</td>
+                        </tr>
+                        <tr>
+                            <td>Update 2</td>
+                        </tr>
+                        <tr>
+                            <td>Update 3</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="right-column">
+                <div id="loginContainer" class="form-container">
+                    <h2>Login to Start</h2>
+                    <p>Enter your username and password to continue.</p>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="username">Username:</label>
+                            <input type="text" id="username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password:</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn">Login</button>
+                    </form>
+                    <p id="loginMessage" class="error-message hidden"></p>
+                    <p>Don't have an account? <br><a href="registration.html" onclick="toggleForms()">Register here</a></p>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/saveLoad.js"></script>
+    <script src="scripts/login.js"></script>
+</body>
+</html>

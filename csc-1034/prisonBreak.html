@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/boilerplate.css">
+    <link rel="stylesheet" href="css/prisonBreak.css">
+    <title>Prison Break</title>
+</head>
+<body>
+    <div id="dark-overlay"></div>
+    <div id="menu">
+        <div class="header">
+            <h2>Menu</h2>
+            <button id="quitMenu">&times;</button>
+        </div>
+        <p><b>Text Size:</b></p>
+        <form id="text-size">
+            <label for="small-text">Small Text</label>
+            <input type="radio" name="text-size" id="small-text" value="0">
+            <label for="medium-text">Medium Text</label>
+            <input type="radio" name="text-size" id="medium-text" value="1">
+            <label for="large-text">Large Text</label>
+            <input type="radio" name="text-size" id="large-text" value="2">
+        </form>
+        <p><b>Colour</b></p>
+        <form id="colour">
+            <label for="lightMode">Light Mode</label>
+            <input type="radio" name="siteColour" id="lightMode" value="0">
+            <label for="darkMode">Dark Mode</label>
+            <input type="radio" name="siteColour" id="darkMode" value="1">
+        </form>
+        <p><b>Text Weight</b></p>
+        <form id="boldText">
+            <label for="regular">Regular</label>
+            <input type="radio" name="boldText" id="regular" value="0">
+            <label for="regular">Bold</label>
+            <input type="radio" name="boldText" id="bold" value="1">
+        </form>
+        <div class="saveAndQuit">
+            <button id="saveAndQuitButton">Save and Quit</button>
+        </div>
+    </div>
+
+    <main>
+        <div class="gameBody">
+            <div id="leftBox">
+                <div id="keypad" class="invisible">
+                    <div id="timerDisplay" class="timer">Time: 5s</div>
+                    <div id="inputDisplay">Enter Code</div>
+                    <div id="keys">
+                        <button class="key" id="1">1</button>
+                        <button class="key" id="2">2</button>
+                        <button class="key" id="3">3</button>
+                        <button class="key" id="4">4</button>
+                        <button class="key" id="5">5</button>
+                        <button class="key" id="6">6</button>
+                        <button class="key" id="7">7</button>
+                        <button class="key" id="8">8</button>
+                        <button class="key" id="9">9</button>
+                        <button class="clearKey"id="0">0</button>
+                        <button class="submitKey" id="start">Start</button>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="rightBox">
+                <div class="text">
+                    <!-- Text will be added by javascript or php depending on each text node -->
+                    <p id="p-text">Text</p>
+                </div>
+                <div class="btn-grid">
+                    <!-- Buttons will be added by javascript or php depending on each text node -->
+                    <button class="btn">Button 1</button>
+                    <button class="btn">Button 2</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="inventory">
+                <h2>Inv</h2>
+                <div class="invIcons">
+                    <button class="btnIcon" id="canteenGang"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="courtyardGang"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="gangWeapons"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="rockSpud"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="keyCard"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="disguiseKey"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="painKillers"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="pbCanteenTray"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="pbArmouryKey"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="carKey"><img src="Images/InvIcon.png" class ="icon" alt="Inventory icon"></button>
+                </div>
+            </div>
+            <div class="controls">
+                <h2>Controls</h2>
+                <div class="text">
+                    <p id="timer">Time passed:</p>
+                </div>
+                <button class="btn" id="menuToggle">Settings & Options</button>
+            </div>
+            <audio id="goldScarSound" src="Images/videoplayback.m4a" preload="auto"></audio>
+
+        </div>
+    </main>
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/saveLoad.js"></script>
+    <script src="scripts/prisonBreak.js"></script>
+</body>
+</html>

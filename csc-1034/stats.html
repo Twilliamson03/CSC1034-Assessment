@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/boilerplate.css">
+    <link rel="stylesheet" href="css/stats.css">
+
+    <title>Stats</title>
+</head>
+<body>
+    <main>
+        <div class="gameBody">
+            <div class="leftBox">
+                <h2>Leaderboard</h2>
+                <div class="table">
+                <table id="stats-table">
+                    <tr>
+                        <th>Username</th>
+                        <th>Run Through</th>
+                        <th>Duration</th>
+                        <th>Way completed</th>
+                        <th>No Of Deaths</th>
+                        <th>Items Collected</th>
+                        <th>BasketBall Score</th>
+                    </tr>
+                </table>
+                </div>
+            </div>
+            <div class="rightBox">
+               <h2>Display</h2>
+               <!-- All to do with querying the database -->
+               <form class="search-form" id="search-form">
+                    <label for="orderBy">Order By:</label>
+                    <br>
+                    <select name="orderBy" id="orderBy">
+                        <option value="default">Default</option>
+                        <option value="time">Time</option>
+                        <option value="deaths">Deaths</option>
+                        <option value="itemsCollected">Items Collected</option>
+                        <option value="BasketBallScore">BasketBall Score</option>
+                    </select>
+                    <br>
+                    <label for="asc">Ascending/Descending:</label>
+                    <br>
+                    <select name="asc" id="asc">
+                        <option value="asc">Ascending</option>
+                        <option value="desc">Descending</option>
+                    </select>
+                    <br>
+                    <label>Choose which stats:</label>
+                    <br>
+                    <label>
+                    <input type="radio" id="global" name="stats" value="1" checked>
+                    Display global stats</label>
+                    <br>
+                    <label>
+                    <input type="radio" id="personal" name="stats" value="2" >
+                    Display personal stats</label>
+                    <br>
+                    <label>
+                    <input type="radio" id="mostRecent" name="stats" value="3" >
+                    Display most recent game</label>
+                    <br>
+                    <button type="submit">Search</button>
+               </form>
+        </div>
+        </div>
+        <div class="footer">
+            <div class="inventory">
+            </div>
+            <div class="controls">
+                <h2>Controls</h2>
+                <button class="btn" id="login">Log in</button>
+                <button class="btn" id="change">Change User</button>
+                <button class="btn" id ="home">Return to Home</button>
+            </div>
+        </div>
+    </main>
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/stats.js"></script>
+</body>
+</html>

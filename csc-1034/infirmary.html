@@ -1,0 +1,95 @@
+<html>
+    <head>
+        <title>Infirmary</title>
+        <link rel="stylesheet" href="css/boilerplate.css">
+        <link rel="stylesheet" href="css/infirmary.css">
+    </head>
+    <body>
+        <div id="dark-overlay"></div>
+    <div id="menu">
+        <div class="header">
+            <h2>Menu</h2>
+            <button id="quitMenu">&times;</button>
+        </div>
+        <p><b>Text Size:</b></p>
+        <form id="text-size">
+            <label for="small-text">Small Text</label>
+            <input type="radio" name="text-size" id="small-text" value="0">
+            <label for="medium-text">Medium Text</label>
+            <input type="radio" name="text-size" id="medium-text" value="1">
+            <label for="large-text">Large Text</label>
+            <input type="radio" name="text-size" id="large-text" value="2">
+        </form>
+        <p><b>Colour</b></p>
+        <form id="colour">
+            <label for="lightMode">Light Mode</label>
+            <input type="radio" name="siteColour" id="lightMode" value="0">
+            <label for="darkMode">Dark Mode</label>
+            <input type="radio" name="siteColour" id="darkMode" value="1">
+        </form>
+        <form id="boldText">
+            <label for="regular">Regular</label>
+            <input type="radio" name="boldText" id="regular" value="0">
+            <label for="regular">Bold</label>
+            <input type="radio" name="boldText" id="bold" value="1">
+        </form>
+        <div class="saveAndQuit">
+            <button id="saveAndQuitButton">Save and Quit</button>
+        </div>
+    </div>
+        <div class="accessibility">
+            <!-- <button class="btn" id="enlarge-text-btn">Enlarge Text</button>
+            <button class="btn" id="reset-text-btn">Reset Text</button> -->
+        </div>
+        <main>
+            <div class="gameBody">
+                <div class="leftBox">
+                    <h1></h1>
+                </div>
+                <div class="rightBox">
+                    <div class="text">
+                        <!-- Text will be added by javascript or php depending on each text node -->
+                        <p id="p-text"> </p>
+                    </div>
+                    <div class="btn-grid">
+                        <!-- Only one button to cycle through messages initially -->
+                        <button class="btn" id="next-btn">CONTINUE</button>
+                        <!-- New buttons hidden initially -->
+                        <button class="btn hidden" id="yes-btn">Yes</button>
+                        <button class="btn hidden" id="no-btn">No</button>
+                        <button class="btn hidden" id="back-btn">BACK TO CELLBLOCK</button>
+                   </div>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="inventory">
+                    <h2>Inv</h2>
+                    <div class="invIcons">
+                        <button class="btnIcon" id="canteenGang"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="courtyardGang"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="gangWeapons"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="rockSpud"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="keyCard"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="disguiseKey"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="painKillers"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="pbCanteenTray"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="pbArmouryKey"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                        <button class="btnIcon" id="carKey"><img src="Images/InvIcon.png" class ="icon" alt="Inventory icon"></button>
+                    </div>
+                </div>
+                <div class="controls">
+                    <h2>Controls</h2>
+                    <!-- <button class="btn" onclick="saveGame()">Save & Quit</button> -->
+                    <p id="timer">Time passed:</p>
+                    <button class="btn" id="menuToggle">Settings & Options</button>
+                </div>
+            </div>
+        </main>
+        
+        
+        <script src="scripts/utils.js"></script>
+        <script src="scripts/saveLoad.js"></script>
+        <script src="scripts/infirmary.js"></script>
+        
+    </body>
+</html>

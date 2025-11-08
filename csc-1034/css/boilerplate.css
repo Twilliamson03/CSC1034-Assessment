@@ -1,0 +1,309 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+
+     /* Set the background image */
+     background-image: url("../Images/YOUR IMAGE.png");
+     background-size: cover; /* Ensure the image covers the entire background */
+     background-position: center; /* Center the image */
+     background-repeat: no-repeat; /* Prevent the image from repeating */
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px black;
+
+    /* Should be changed to whatever is decided */
+    width: 65%;
+    height: 70%;
+
+    min-width: 550px;
+    min-height: 700px;
+}
+
+/* Takes up top 80% of main */
+.gameBody{
+    display: flex;
+    flex:5;
+    flex-direction: row;
+    height:80%;
+}
+
+/* Takes up 2/3 of main */
+.leftBox{
+    display: flex;
+    flex-direction: column;
+    margin-right: 5px;
+    flex:2;
+    height: 100%;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.rightBox{
+    display:flex;
+    flex-direction: column;
+    flex:1;
+}
+
+/* Takes up top 5/6 of right box */
+.text {
+    flex:5;
+    padding-bottom: 10px;
+}
+
+/* Takes up bottom 1/6 of right box*/
+.btn-grid {
+    display: flex;
+    flex-direction: column;
+    flex:1;
+}
+
+/* Takes up full width of rightBox */
+.btn {
+    flex:1;
+    padding:5px;
+    margin:2px;
+}
+
+/* Displayed at bottom 20% of page */
+.footer {
+    display: flex;
+    flex-direction: row;
+
+    flex:1;
+    margin:10px;
+    border-top: 1px solid black;
+}
+
+/* Inventory takes up 2/3 of footer */
+.inventory{
+    flex:7;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Controls takes up 1/3 of footer */
+.controls{
+    flex:1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.invIcons{
+    display:flex;
+    flex-direction: row;
+    justify-content: center;
+
+}
+.icon{
+    height: 45px;
+    width: 45px;
+    display: flex;
+    flex-direction: column;
+}
+.btnIcon{
+    padding:0px;
+    margin:5px;
+    display:flex;
+    flex-direction: column;
+}
+
+/* CSS for menu */
+
+#dark-overlay {
+    position: fixed;
+    height: 100vh;
+    width: 100vw;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    z-index: -1;
+}
+
+#dark-overlay.active{
+    opacity: 1;
+    z-index: 1;
+}
+
+#menu {
+    position: fixed;
+    background-color: white;
+    padding:10px;
+    box-shadow: 0 0 10px black;
+    border-radius: 5px;
+    z-index: -1;
+}
+
+#menu.active{
+    z-index: 2;
+}
+
+.header {
+    display: flex;
+    flex: column;
+    align-items: center;
+}
+
+#menu h2{
+    flex:1;
+}
+
+#quitMenu {
+    height: 15px;
+    width: 15px;
+    background-color: none;
+    border: none;
+}
+
+.saveAndQuit {
+    display: flex;
+    justify-content: center;
+}
+
+#saveAndQuitButton {
+    margin-top: 5px;
+    padding:2px;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+.hidden{
+    display: none;
+}
+
+.invisible {
+    visibility: hidden;
+}
+
+
+@media (max-width: 1000px) {
+    .gameBody {
+        flex-direction: column;
+    }
+
+    .footer {
+        flex-direction: column;
+    }
+
+    .text {
+        padding-top: 10px;
+    }
+
+    .leftBox {
+        margin-right: 0px;
+    }
+
+    main {
+        width: 75%;
+        height: 80%;
+    }
+
+}
+
+/* Accessability code*/
+
+.accessibility {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1000;
+    display: flex;
+    gap: 10px; /* Add spacing between buttons */
+}
+
+.accessibility .btn {
+    padding: 10px 15px;
+    font-size: 14px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.accessibility .btn:hover {
+    background-color: #0056b3;
+}
+
+#p-text {
+    font-size: 16px; /* Default font size */
+    color: #000; /* Optional: Set text color */
+}
+
+/* Default Light Mode */
+.gameBody {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+#p-text {
+    font-size: 16px; /* Default font size */
+    color: #000000;
+}
+
+/* Dark Mode */
+.gameBody.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+.gameBody.dark-mode #p-text {
+    color: #dddddd;
+}
+
+
+
+/* Default Light Mode for Footer  Footer code dont work tho*/
+.footer {
+    background-color: white;
+    color: #000000;
+}
+
+#p-text {
+    font-size: 16px; /* Default font size */
+    line-height: 1.5;
+    color: #000000;
+}
+
+/* Dark Mode for Footer */
+.footer.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+.footer.dark-mode #p-text {
+    color: #dddddd;
+}
+
+/* Dim overlay */
+#dim-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+    z-index: 9999; /* Ensure it appears above all other elements */
+    pointer-events: none; /* Allow clicks to pass through */
+    display: none; /* Hidden by default */
+}

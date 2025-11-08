@@ -1,0 +1,115 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+
+    /* Set the background image */
+    background-image: url("../Images/CellBlock.png");
+    background-size: cover; /* Ensure the image covers the entire background */
+    background-position: center; /* Center the image */
+    background-repeat: no-repeat; /* Prevent the image from repeating */
+}
+.hidden {
+    display: none;
+}
+
+/* Accessability code*/
+
+.accessibility {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1000;
+    display: flex;
+    gap: 10px; /* Add spacing between buttons */
+}
+
+.accessibility .btn {
+    padding: 10px 15px;
+    font-size: 14px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.accessibility .btn:hover {
+    background-color: #0056b3;
+}
+
+#p-text {
+    font-size: 16px; /* Default font size */
+    line-height: 1.5; /* Optional: Adjust line height for readability */
+    color: #000; /* Optional: Set text color */
+}
+
+/* Default Light Mode */
+.gameBody {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+#p-text {
+    font-size: 16px; /* Default font size */
+    line-height: 1.5;
+    color: #000000;
+}
+
+/* Dark Mode */
+.gameBody.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+.gameBody.dark-mode #p-text {
+    color: #dddddd;
+}
+
+
+
+/* Default Light Mode for Footer  Footer code dont work tho*/
+#footer {
+    background-color: #f0f0f0;
+    color: #000000;
+}
+
+#p-text {
+    font-size: 16px; /* Default font size */
+    line-height: 1.5;
+    color: #000000;
+}
+
+/* Dark Mode for Footer */
+#footer.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+.footer.dark-mode #p-text {
+    color: #dddddd;
+}
+
+/* Dim overlay */
+#dim-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+    z-index: 9999; /* Ensure it appears above all other elements */
+    pointer-events: none; /* Allow clicks to pass through */
+    display: none; /* Hidden by default */
+}
+
+#andy{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px; /* Set a width for the image */
+    height: auto; /* Maintain aspect ratio */
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Database Query Test</title>
+</head>
+
+<body>
+    <div class="results" id="results"></div>
+    <!-- Each page must include this script tag -->
+    <script src="scripts/utils.js"></script>
+    <script>
+        
+        // Search Query
+        let query = "SELECT * FROM testUsers";
+
+        // Append query
+        dbConfig.set("query", query);
+
+        executeDatabaseQuery(dbConfig);
+
+        async function executeDatabaseQuery(dbConfig) {
+            try {
+                let response = await fetch(dbConnectorUrl, {
+                    method: 'POST',
+                    body: dbConfig
+                }); // Waits for a response from the fetch
+
+                let result = await response.json(); // Waits for the JSON to be parsed
+
+                let resultsDiv = document.getElementById('results');
+                resultsDiv.innerHTML = '';
+
+                // If an error has been returned, e.g. incorrect SQL syntax, display the error
+                if (result.error) {
+                    console.log(result.error.toString());
+                    resultsDiv.innerHTML = `<p style="color:red;">${result.error}</p>`;
+                }
+                // If a dataset has been returned, e.g. from a SELECT statement, do something.
+                else if (result.data) {
+                    //In this case, print the dataset to a table using this method. 
+                    resultsDiv.innerHTML = createTableFromData(result.data);
+                }
+                else {
+                    // For anything else, assume something like INSERT, DROP etc. corresponding message
+                    resultsDiv.innerHTML = `<p>${result.success ? 'Query executed successfully' : 'No data returned'}</p>`;
+                    if (result.affected_rows !== undefined) {
+                        resultsDiv.innerHTML += `<p>Affected Rows: ${result.affected_rows}</p>`;
+                    }
+                }
+            } catch (error) {
+                console.error('Error parsing JSON:', error);
+                document.getElementById('results').innerHTML = `<p style="color:red;">Error: ${error.message}</p>`;
+            }
+        }
+
+        //This function prints a dynamic table structure based on the dataset passed.
+        function createTableFromData(data) {
+            if (!data.length) {
+                return `<p>No data available</p>`;
+            }
+            
+            //Object.keys extracts the key (variable) names
+            //This block prints the header row
+            let headers = Object.keys(data[0]);
+            let tableHTML = "<table border='1'>";
+            tableHTML += "<tr>";
+            for (let i = 0; i < headers.length; i++) {
+                tableHTML += `<th>${headers[i]}</th>`;
+            }
+            tableHTML += "</tr>";
+            
+            //This block prints the table data. 
+            //OUterloop interates through rows, inner loop through columns.             
+            for (let i = 0; i < data.length; i++) {
+                tableHTML += "<tr>";
+                for (let j = 0; j < headers.length; j++) {
+                    tableHTML += `<td>${data[i][headers[j]]}</td>`;
+                }
+                tableHTML += "</tr>";
+            }
+            
+            tableHTML += "</table>";
+            return tableHTML;
+        }
+    </script>
+</body>
+</html>

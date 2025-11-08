@@ -1,0 +1,19 @@
+.table{
+    overflow: auto; /* Allows scrolling if content overflows */
+    max-width: 100%; /* Ensures it does not overflow */
+    height: 120%;
+}
+
+table {
+    width: 95%; /* Makes sure the table fits inside */
+    border-collapse: collapse;
+}
+
+th, td {
+    padding:1px;
+    text-align: center;
+    border: 1px solid black;
+}
+body{
+    background-image: url("../Images/background.png");
+}

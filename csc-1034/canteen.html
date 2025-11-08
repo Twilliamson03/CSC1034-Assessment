@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/boilerplate.css">
+    <link rel="stylesheet" href="css/canteen.css">
+
+    <title>Canteen</title>
+</head>
+<body>
+    <div id="dark-overlay"></div>
+    <div id="menu">
+        <div class="header">
+            <h2>Menu</h2>
+            <button id="quitMenu">&times;</button>
+        </div>
+        <p><b>Text Size:</b></p>
+        <form id="text-size">
+            <label for="small-text">Small Text</label>
+            <input type="radio" name="text-size" id="small-text" value="0">
+            <label for="medium-text">Medium Text</label>
+            <input type="radio" name="text-size" id="medium-text" value="1">
+            <label for="large-text">Large Text</label>
+            <input type="radio" name="text-size" id="large-text" value="2">
+        </form>
+        <p><b>Colour</b></p>
+        <form id="colour">
+            <label for="lightMode">Light Mode</label>
+            <input type="radio" name="siteColour" id="lightMode" value="0">
+            <label for="darkMode">Dark Mode</label>
+            <input type="radio" name="siteColour" id="darkMode" value="1">
+        </form>
+        <form id="boldText">
+            <label for="regular">Regular</label>
+            <input type="radio" name="boldText" id="regular" value="0">
+            <label for="regular">Bold</label>
+            <input type="radio" name="boldText" id="bold" value="1">
+        </form>
+        <div class="saveAndQuit">
+            <button id="saveAndQuitButton">Save and Quit</button>
+        </div>
+    </div>
+
+    <main>
+        <div class="gameBody">
+            <div class="leftBox">
+                <p id="escape-timer" class="hidden"></p>
+                <div id="timer-display" class="hidden">Time left: 3s</div>
+                <img id="card-game-image" src="images/WinningCards.png" alt="Card game result" class="hidden">
+                <img id="card-game-image" src="images/LosingCards.png" alt="Card game result" class="hidden">
+            </div>
+            <div class="rightBox">
+                <div class="text">
+                    <p id="p-text"></p>
+                    <!-- Text will be added by javascript or php depending on each text node -->
+                </div>
+                <div class="btn-grid">
+                    <!-- Buttons will be added by javascript or php depending on each text node -->
+                    <button class="btn-hidden hidden" id="back-btn">Back to CellBlock</button>
+                    <button class="btn-hidden hidden" id="table-btn">Talk to Table</button>
+                    <button class="btn-hidden hidden" id="staff-btn">Talk to Staff</button>
+                    <button class="btn-hidden hidden" id="trade-btn">Trade Item</button>
+                    <button class="btn-hidden hidden" id="nothing-btn">Nothing to Trade</button>
+                    <button class="btn-hidden hidden" id="leave-btn">Leave</button>
+                    <button class="btn-hidden hidden" id="continue-btn">Continue</button>
+                    <button class="btn-hidden hidden" id="accept-cardgame-btn">Play Cards</button>
+                    <button class="btn-hidden hidden" id="decline-cardgame-btn">Decline Challenge</button>
+                    <button class="btn-hidden hidden" id="main-btn">Main Doors</button>
+                    <button class="btn-hidden hidden" id="side-btn">Side Door</button>
+                    <button class="btn-hidden hidden" id="kitchen-btn">Through the Kitchen</button>
+                    <button class="btn-hidden hidden" id="dodge-btn">Dodge The Guard</button>
+                    <button class="btn-hidden hidden" id="head-btn">Head to the Infirmary</button>
+                </div>
+            </div>
+        </div> 
+        <div class="footer">
+            <div class="inventory">
+                <h2>Inv</h2>
+                <div class="invIcons">
+                    <button class="btnIcon" id="canteenGang"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                    <button class="btnIcon" id="courtyardGang"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                    <button class="btnIcon" id="gangWeapons"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                    <button class="btnIcon" id="rockSpud"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                    <button class="btnIcon" id="keyCard"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                    <button class="btnIcon" id="disguiseKey"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                    <button class="btnIcon" id="painKillers"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                    <button class="btnIcon" id="pbCanteenTray"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                    <button class="btnIcon" id="pbArmouryKey"><img src="Images/InvIcon.png" class ="icon" alt="Inventory Icon"></button>
+                    <button class="btnIcon" id="carKey"><img src="Images/InvIcon.png" class ="icon" alt="Inventory icon"></button>
+                </div>
+            </div>
+            <div class="controls">
+                <h2>Controls</h2>
+                <button class="btn" id="menuToggle">Settings & Options</button>
+                <div class="text">
+                    <p id="timer">Time passed:</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/saveLoad.js"></script>
+    <script src="scripts/canteen.js"></script>
+</body>
+</html>
